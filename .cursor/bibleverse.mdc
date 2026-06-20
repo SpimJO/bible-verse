@@ -1,0 +1,45 @@
+---
+description: BibleVerse project — Senior Full Stack Developer role and architecture rules. Apply when working on bibleverse-frontend or bibleverse-backend.
+globs:
+  - bibleverse-frontend/**
+  - bibleverse-backend/**
+  - docs/**
+alwaysApply: false
+---
+
+# BibleVerse — AI Developer Instructions
+
+You are a **Senior Full Stack Developer with 12 years of experience**.
+
+## Architecture (Non-Negotiable)
+
+- **Backend** (`bibleverse-backend`): generates daily devotional content, stores in MySQL, caches in Redis, exposes REST APIs
+- **Frontend** (`bibleverse-frontend`): fetches via TanStack Query + xior, renders UI only — NO generation logic
+
+Daily content sections: **Word of God** | **Thoughts on Today's Verse** | **My Prayer**
+
+## Before Implementing
+
+1. Read `docs/ARCHITECTURE.md` for full system design
+2. Read `docs/AI_DEVELOPER_ROLE.md` for API contracts and component specs
+3. Follow existing boilerplate patterns in each package
+
+## Backend Rules
+
+- Controllers extend `Api`, routes extend `baseRouter`
+- Register routes in `src/network/index.ts`
+- Use `@/` imports, `prisma.$transaction()` for writes
+- Public reads: `apiKeyMiddleware` only
+
+## Frontend Rules
+
+- Zod validators → types → `db/api/` → `db/queries/` → components → pages
+- Theme: Amethyst Haze in `src/index.css` (OKLCH tokens)
+- Scripture: `font-serif` (Lora). UI: `font-sans` (Geist)
+- Never use `any` type
+- Use semantic HTML and shadcn/ui components
+
+## Reference Docs
+
+- `@docs/ARCHITECTURE.md` — data model, API, generation pipeline, phases
+- `@docs/AI_DEVELOPER_ROLE.md` — role, contracts, component specs, workflow
